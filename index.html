@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prateek Gamer - YouTube Channel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 25%, #0f0f0f 50%, #1a1a1a 75%, #0f0f0f 100%);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        header {
+            background: linear-gradient(90deg, #111 0%, #222 50%, #111 100%);
+            padding: 40px 20px;
+            font-size: 3em;
+            border-bottom: 5px solid #ff0000;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+        .logo {
+            font-size: 2em;
+            color: #ff0000;
+            font-weight: bold;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        .subs {
+            font-size: 1.5em;
+            margin-top: 15px;
+            color: #ccc;
+            font-weight: 300;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+        }
+        .container {
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 50px;
+            background: rgba(33, 33, 33, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(255, 0, 0, 0.2), inset 0 0 20px rgba(255, 0, 0, 0.05);
+            backdrop-filter: blur(15px);
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            position: relative;
+        }
+        .section {
+            margin: 60px 0;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 0, 0, 0.3);
+        }
+        h2 {
+            color: #ff0000;
+            font-size: 2.2em;
+            margin-bottom: 20px;
+            text-shadow: 0 3px 6px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 0, 0, 0.4);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff0000, #cc0000);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #e0e0e0;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        .videos, .shorts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .video, .short {
+            width: 350px;
+            height: 200px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 4px solid #ff0000;
+            position: relative;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6);
+            cursor: pointer;
+        }
+        .video:hover, .short:hover {
+            transform: scale(1.08) rotate(1deg);
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.8), 0 12px 24px rgba(0, 0, 0, 0.8);
+            border-color: #cc0000;
+        }
+        .video img, .short img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.3s ease;
+        }
+        .video:hover img, .short:hover img {
+            opacity: 0.8;
+        }
+        .video::before, .short::before {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3em;
+            color: rgba(255, 255, 255, 0.8);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .video:hover::before, .short:hover::before {
+            opacity: 1;
+        }
+        .accounts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .account {
+            margin: 20px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #ff0000, #cc0000, #ff0000);
+            border-radius: 30px;
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        .account::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .account:hover::before {
+            left: 100%;
+        }
+        .account:hover {
+            background: linear-gradient(45deg, #cc0000, #990000, #cc0000);
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+        footer {
+            background: linear-gradient(90deg, #111 0%, #222 50%, #111 100%);
+            padding: 20px;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+            border-top: 3px solid #ff0000;
+            font-size: 1em;
+            color: #ccc;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.5);
+        }
+        nav {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #ff0000;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        nav a:hover {
+            color: #ff0000;
+        }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 40px 0;
+            padding: 20px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat h3 {
+            color: #ff0000;
+            font-size: 1.5em;
+        }
+        .stat p {
+            font-size: 1.2em;
+            color: #ccc;
+        }
+        @media (max-width: 1200px) {
+            .video, .short {
+                width: 300px;
+                height: 170px;
+            }
+            .container {
+                padding: 30px;
+            }
+        }
+        @media (max-width: 768px) {
+            .video, .short {
+                width: 250px;
+                height: 140px;
+            }
+            header {
+                font-size: 2em;
+            }
+            .logo {
+                font-size: 1.5em;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        @media (max-width: 480px) {
+            .video, .short {
+                width: 200px;
+                height: 120px;
+            }
+            .container {
+                padding: 20px;
+            }
+            .section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#shorts">Shorts</a></li>
+            <li><a href="#accounts">Accounts</a></li>
+        </ul>
+    </nav>
+    <header>
+        <div class="logo">▶ Prateek Gamer</div>
+        <div class="subs">4.92K Subscribers</div>
+    </header>
+    <div class="container">
+        <div class="section" id="about">
+            <h2>About the Channel</h2>
+            <p>Hey everyone! I'm Prateek Gamer, your go-to source for epic gaming adventures, walkthroughs, tips, and hilarious fails. From action-packed RPGs to competitive esports, I cover it all with high-energy commentary and fun edits. Subscribe for daily uploads and let's level up together!</p>
+            <div class="stats">
+                <div class="stat">
+                    <h3>4.92K</h3>
+                    <p>Subscribers</p>
+                </div>
+                <div class="stat">
+                    <h3>2,623,341</h3>
+                    <p>Total Channel Views</p>
+                </div>
+                <div class="stat">
+                    <h3>114</h3>
+                    <p>Most Popular Video Views</p>
+                </div>
+                <div class="stat">
+                    <h3>950K</h3>
+                    <p>Most Popular Short Views</p>
+                </div>
+            </div>
+        </div>
+        <div class="section" id="videos">
+            <h2>Popular Videos</h2>
+            <p>Check out some of my most viewed videos!</p>
+            <div class="videos">
+                <a href="https://www.youtube.com/watch?v=5GcIxa4_Jy8" target="_blank" class="video">
+                    <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Piano image with Airtel logo theme">
+                </a>
+                <a href="https://www.youtube.com/watch?v=VGkQkjB8THs" target="_blank" class="video">
+                    <img src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Minecraft image">
+                </a>
+            </div>
+        </div>
+        <div class="section" id="shorts">
+            <h2>Popular Shorts</h2>
+            <p>Quick hits and funny moments in short form!</p>
+            <div class="shorts">
+                <a href="https://www.youtube.com/shorts/l8HcQ50-DTE" target="_blank" class="short">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Black BMW image with dark background">
+                </a>
+                <a href="https://www.youtube.com/shorts/bF6dTCBJqPA" target="_blank" class="short">
+                    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Black BMW image with dark background">
+                </a>
+            </div>
+        </div>
+        <div class="section" id="accounts">
+            <h2>More Accounts</h2>
+            <p>Follow me on other platforms for more updates and content!</p>
+            <div class="accounts">
+                <a href="https://www.youtube.com/@Prateek20201" target="_blank" class="account">YouTube: @Prateek20201</a>
+                <a href="https://www.instagram.com/prateek990099" target="_blank" class="account">Instagram: prateek990099</a>
+            </div>
+        </div>
+    </div>
+    <footer>
+        &copy; 2023 Prateek Gamer. All rights reserved.
+    </footer>
+    <script>
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+        document.querySelectorAll('.video, .short').forEach(item => {
+            item.addEventListener('click', () => {
+                item.style.transform = 'scale(1.1)';
+                setTimeout(() => {
+                    item.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
